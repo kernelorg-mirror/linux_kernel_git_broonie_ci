@@ -873,6 +873,8 @@ static const struct encoding_to_trap_config encoding_to_cgt[] __initconst = {
 	SR_TRAP(SYS_VTTBR_EL2,		CGT_HCR_NV),
 	SR_TRAP(SYS_VTCR_EL2,		CGT_HCR_NV),
 	SR_TRAP(SYS_VNCR_EL2,		CGT_HCR_NV),
+	SR_TRAP(SYS_GCSCR_EL2,		CGT_HCR_NV),
+	SR_TRAP(SYS_GCSPR_EL2,		CGT_HCR_NV),
 	SR_RANGE_TRAP(SYS_HDFGRTR_EL2,
 		      SYS_HAFGRTR_EL2,	CGT_HCR_NV),
 	/* Skip the SP_EL1 encoding... */
