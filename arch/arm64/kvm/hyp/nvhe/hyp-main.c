@@ -871,6 +871,13 @@ DEFINE_KVM_HOST_HCALL0(void, __pkvm_vcpu_put)
 			sync_hyp_vcpu_state(hyp_vcpu);
 		}
 
+		/*
+		 * Ensure any GCS memory effects from the outgoing vCPU are
+		 * visible elsewhere even if the host skips syncing.
+		 */
+		if (kvm_has_gcs(hyp_vcpu->vcpu.kvm))
+			gcsb_dsync();
+
 		pkvm_put_hyp_vcpu(hyp_vcpu);
 	}
 }
