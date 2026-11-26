@@ -1128,7 +1128,7 @@ static void compute_s1_hierarchical_permissions(struct kvm_vcpu *vcpu,
 		(wr)->uwxn = (v);	\
 	} while (0)
 
-/* Similar to AArch64.S1IndirectBasePermissions(), without GCS  */
+/* Decode the read, write and execute bits of S1IndirectBasePermissions(). */
 #define set_perms(w, wr, ip)						\
 	do {								\
 		/* R_LLZDZ */						\
@@ -1222,7 +1222,7 @@ static void compute_s1_indirect_permissions(struct kvm_vcpu *vcpu,
 	wr->uov = wi->e0poe && !(up & BIT(3));
 
 	/* R_VFPJF */
-	if (wr->px && wr->uw) {
+	if ((wr->px || pp == PIE_GCS) && (wr->uw || up == PIE_GCS)) {
 		set_priv_perms(wr, false, false, false);
 		set_unpriv_perms(wr, false, false, false);
 	}
