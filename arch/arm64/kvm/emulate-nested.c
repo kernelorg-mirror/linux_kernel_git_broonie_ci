@@ -2969,6 +2969,8 @@ int kvm_inject_nested_sea(struct kvm_vcpu *vcpu, bool iabt, u64 addr)
 	u64 esr = FIELD_PREP(ESR_ELx_EC_MASK,
 			     iabt ? ESR_ELx_EC_IABT_LOW : ESR_ELx_EC_DABT_LOW);
 	esr |= ESR_ELx_FSC_EXTABT | ESR_ELx_IL;
+	if (!iabt)
+		esr |= kvm_vcpu_dabt_iss2(vcpu);
 
 	vcpu_write_sys_reg(vcpu, addr, FAR_EL2);
 
