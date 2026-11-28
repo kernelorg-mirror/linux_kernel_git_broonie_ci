@@ -2852,30 +2852,6 @@ static bool access_sp_el1(struct kvm_vcpu *vcpu,
 	return true;
 }
 
-static bool access_elr(struct kvm_vcpu *vcpu,
-		       struct sys_reg_params *p,
-		       const struct sys_reg_desc *r)
-{
-	if (p->is_write)
-		vcpu_write_sys_reg(vcpu, p->regval, ELR_EL1);
-	else
-		p->regval = vcpu_read_sys_reg(vcpu, ELR_EL1);
-
-	return true;
-}
-
-static bool access_spsr(struct kvm_vcpu *vcpu,
-			struct sys_reg_params *p,
-			const struct sys_reg_desc *r)
-{
-	if (p->is_write)
-		__vcpu_assign_sys_reg(vcpu, SPSR_EL1, p->regval);
-	else
-		p->regval = __vcpu_sys_reg(vcpu, SPSR_EL1);
-
-	return true;
-}
-
 static bool access_cntkctl_el12(struct kvm_vcpu *vcpu,
 				struct sys_reg_params *p,
 				const struct sys_reg_desc *r)
@@ -3509,9 +3485,6 @@ static const struct sys_reg_desc sys_reg_descs[] = {
 	PTRAUTH_KEY(APDA),
 	PTRAUTH_KEY(APDB),
 	PTRAUTH_KEY(APGA),
-
-	{ SYS_DESC(SYS_SPSR_EL1), access_spsr},
-	{ SYS_DESC(SYS_ELR_EL1), access_elr},
 
 	{ SYS_DESC(SYS_ICC_PMR_EL1), undef_access },
 
