@@ -34,6 +34,8 @@ struct tasdev_reg_table {
 #define TASDEV_REG_ENTRY_B1(regid)	{ .reg = (regid), .val_len = 1 }
 
 #define TAS2573_TDM_DET_REG		TASDEVICE_REG(0x00, 0x00, 0x14)
+
+/* Registers for the speaker calibration */
 #define TAS2573_FCT_INT_LATCH		TASDEVICE_REG(0x00, 0x00, 0x67)
 /* YM57 */
 #define TAS2573_FCT_OUTPUT_R0		TASDEVICE_REG(0x00, 0x65, 0x74)
@@ -49,24 +51,22 @@ struct tasdev_reg_table {
 #define TAS2573_FCT_STATUS_CTRL		TASDEVICE_REG(0x00, 0x68, 0x74)
 /* YM148 */
 #define TAS2573_FCT_STATUS_BINNING	TASDEVICE_REG(0x00, 0x68, 0x78)
-/* YM510 */
-#define TAS2573_SPK_COIL_TEMPERATURE	TASDEVICE_REG(0x00, 0x75, 0x08)
 /* YM664 */
-#define TAS2573_RE_OUT			TASDEVICE_REG(0x00, 0x7A, 0x18)
-/* YM694 */
-#define TAS2573_A1_OUT			TASDEVICE_REG(0x00, 0x7B, 0x18)
-/* YM695 */
-#define TAS2573_A2_OUT			TASDEVICE_REG(0x00, 0x7B, 0x1C)
-/* YM793 */
-#define TAS2573_EXCURSION_GAIN		TASDEVICE_REG(0x00, 0x7E, 0x3C)
-/* YM800 */
-#define TAS2573_THERMAL_GAIN		TASDEVICE_REG(0x00, 0x7E, 0x58)
+#define TAS2573_FCT_RE_OUT		TASDEVICE_REG(0x00, 0x7A, 0x18)
 /* YM952 */
 #define TAS2573_SILENCE_DETECTED	TASDEVICE_REG(0x00, 0x83, 0x60)
 /* YM954 */
 #define TAS2573_OPEN_CIRCUIT		TASDEVICE_REG(0x00, 0x83, 0x68)
 /* YM955 */
 #define TAS2573_SHORTCKT		TASDEVICE_REG(0x00, 0x83, 0x6C)
+
+/* Registers for the realtime (RT) speaker protection data */
+#define TAS2573_SPK_COIL_TEMPERATURE	TASDEVICE_REG(0x65, 0x12, 0x08)
+#define TAS2573_RT_RE_OUT		TASDEVICE_REG(0x65, 0x17, 0x18)
+#define TAS2573_A1_OUT			TASDEVICE_REG(0x65, 0x18, 0x18)
+#define TAS2573_A2_OUT			TASDEVICE_REG(0x65, 0x18, 0x1C)
+#define TAS2573_EXCURSION_GAIN		TASDEVICE_REG(0x65, 0x1B, 0x3C)
+#define TAS2573_THERMAL_GAIN		TASDEVICE_REG(0x65, 0x1B, 0x58)
 
 /* Register Array for the speaker calibration */
 static const __maybe_unused struct tasdev_reg_entry fct_status_regs[] = {
@@ -82,7 +82,7 @@ static const __maybe_unused struct tasdev_reg_entry fct_status_regs[] = {
 	TASDEV_REG_ENTRY(TAS2573_FCT_OUTPUT_INV_R0),
 	TASDEV_REG_ENTRY(TAS2573_FCT_OUTPUT_POWERTOT),
 	TASDEV_REG_ENTRY(TAS2573_FCT_OUTPUT_F0),
-	TASDEV_REG_ENTRY(TAS2573_RE_OUT),
+	TASDEV_REG_ENTRY(TAS2573_FCT_RE_OUT),
 };
 
 static const __maybe_unused struct tasdev_reg_table calib_status_map = {
@@ -95,7 +95,7 @@ static const __maybe_unused struct tasdev_reg_table calib_status_map = {
 static const __maybe_unused struct tasdev_reg_entry tas2573_rt_data_regs[] = {
 	TASDEV_REG_ENTRY_B1(TAS2573_TDM_DET_REG),
 	TASDEV_REG_ENTRY(TAS2573_SPK_COIL_TEMPERATURE),
-	TASDEV_REG_ENTRY(TAS2573_RE_OUT),
+	TASDEV_REG_ENTRY(TAS2573_RT_RE_OUT),
 	TASDEV_REG_ENTRY(TAS2573_A1_OUT),
 	TASDEV_REG_ENTRY(TAS2573_A2_OUT),
 	TASDEV_REG_ENTRY(TAS2573_EXCURSION_GAIN),
