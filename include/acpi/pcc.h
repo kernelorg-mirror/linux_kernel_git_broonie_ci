@@ -16,7 +16,7 @@ struct pcc_mbox_chan {
 	u64 shmem_size;
 	u32 latency;
 	u32 max_access_rate;
-	u16 min_turnaround_time;
+	u32 min_turnaround_time;
 };
 
 /* Generic Communications Channel Shared Memory Region */
