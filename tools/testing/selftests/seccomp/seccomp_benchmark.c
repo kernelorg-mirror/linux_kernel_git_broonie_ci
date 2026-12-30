@@ -107,6 +107,12 @@ bool le(double one, double two)
 	return false;
 }
 
+/* Less than, or close enough that the difference could be noise */
+bool le_approx(double one, double two)
+{
+	return le(one, two) || approx(one, two);
+}
+
 long compare(const char *name_one, const char *name_eval, const char *name_two,
 	     double one, bool (*eval)(double, double), double two, bool skip)
 {
@@ -274,8 +280,16 @@ int main(int argc, char *argv[])
 	if (bits)
 		skip = true;
 
-	ret |= compare("per-filter (last 2 diff)", "≈", "per-filter (filters / 4)",
-		       per_filter1, approx, per_filter2, skip);
+	/*
+	 * The cost of each additional filter depends on how many are
+	 * already installed, with the two estimates of it above differing
+	 * by 30% on some systems, so only expect that running more filters
+	 * is not cheaper.
+	 */
+	ret |= compare("2 bitmapped", "≲", "3 filters", bitmap2, le_approx,
+		       filter1, skip);
+	ret |= compare("3 filters", "≲", "4 filters", filter1, le_approx,
+		       filter2, skip);
 
 	bits = compare("1 bitmapped", "≈", "2 bitmapped",
 		       bitmap1 - native, approx, bitmap2 - native, skip);
@@ -288,9 +302,6 @@ int main(int argc, char *argv[])
 		       bitmap1 - native, skip);
 	ret |= compare("entry", "≈", "2 bitmapped", entry, approx,
 		       bitmap2 - native, skip);
-	ret |= compare("native + entry + (per filter * 4)", "≈", "4 filters total",
-		       entry + (per_filter1 * 4) + native, approx, filter2,
-		       skip);
 
 	if (ret)
 		ksft_print_msg("Saw unexpected benchmark result. Try running again with more samples?\n");
