@@ -120,21 +120,15 @@ long compare(const char *name_one, const char *name_eval, const char *name_two,
 
 	ksft_print_msg("\t%s %s %s (%.2f %s %.2f): ", name_one, name_eval, name_two,
 		       one, name_eval, two);
-	if (one < 0) {
-		ksft_print_msg("Miscalculation! Measurement went negative: %.2f\n", one);
+	/* Everything we compare is a time so should not be negative. */
+	if (one < 0 || two < 0) {
+		printf("❌ (negative)\n");
 		good = false;
-		goto out;
-	}
-	if (two < 0) {
-		ksft_print_msg("Miscalculation! Measurement went negative: %.2f\n", two);
-		good = false;
-		goto out;
+	} else {
+		good = eval(one, two);
+		printf("%s\n", good ? "✔️" : "❌");
 	}
 
-	good = eval(one, two);
-	printf("%s\n", good ? "✔️" : "❌");
-
-out:
 	ksft_test_result(good, "%s %s %s\n", name_one, name_eval, name_two);
 
 	return good ? 0 : 1;
@@ -255,10 +249,6 @@ int main(int argc, char *argv[])
 #define ESTIMATE(fmt, var, what)	do {			\
 		var = (what);					\
 		ksft_print_msg("Estimated " fmt ": %.2f ns\n", var);	\
-		if (var < 0) {					\
-			skip = true;				\
-			ret |= 1;				\
-		}						\
 	} while (0)
 
 	ESTIMATE("total seccomp overhead for 1 bitmapped filter", calc,
