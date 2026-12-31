@@ -13,6 +13,15 @@
 / {
 	compatible = "amlogic,meson-gxl";
 
+	/*
+	 * The overflow interrupts of all four CPUs are combined into one SPI,
+	 * which the PMU driver does not support.
+	 */
+	arm-pmu {
+		interrupts = <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH>;
+		status = "disabled";
+	};
+
 	soc {
 		usb: usb@d0078080 {
 			compatible = "amlogic,meson-gxl-usb-ctrl";
