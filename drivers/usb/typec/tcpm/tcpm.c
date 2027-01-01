@@ -5326,6 +5326,10 @@ static void tcpm_acc_detach(struct tcpm_port *port)
 
 static inline enum tcpm_state hard_reset_state(struct tcpm_port *port)
 {
+	if (port->port_type == TYPEC_PORT_SNK && !port->self_powered &&
+	    !port->pd_capable && port->vbus_present)
+		return SNK_READY;
+
 	if (port->hard_reset_count < PD_N_HARD_RESET_COUNT)
 		return HARD_RESET_SEND;
 	if (port->pd_capable)
