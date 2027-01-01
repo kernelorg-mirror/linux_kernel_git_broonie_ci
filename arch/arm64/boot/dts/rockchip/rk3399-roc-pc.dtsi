@@ -6,6 +6,7 @@
 /dts-v1/;
 #include <dt-bindings/input/linux-event-codes.h>
 #include <dt-bindings/pwm/pwm.h>
+#include <dt-bindings/usb/pd.h>
 #include "rk3399.dtsi"
 
 / {
@@ -553,6 +554,22 @@
 		pinctrl-0 = <&fusb0_int>;
 		vbus-supply = <&vcc_vbus_typec0>;
 		status = "okay";
+
+		/*
+		 * This port is the board's power input and can't supply power.
+		 * Don't ask for more than 9V, as some revisions of the board
+		 * have capacitors rated for 10V on VBUS.
+		 */
+		connector {
+			compatible = "usb-c-connector";
+			label = "USB-C0";
+			data-role = "dual";
+			power-role = "sink";
+			op-sink-microwatt = <15000000>;
+			sink-pdos =
+				<PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM)>,
+				<PDO_FIXED(9000, 3000, 0)>;
+		};
 	};
 
 	mp8859: regulator@66 {
