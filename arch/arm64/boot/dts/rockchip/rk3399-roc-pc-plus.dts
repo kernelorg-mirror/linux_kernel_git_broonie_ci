@@ -95,6 +95,9 @@
 
 &fusb0 {
 	vbus-supply = <&vcc_vbus_typec1>;
+
+	/* This board isn't powered through the port */
+	/delete-node/ connector;
 };
 
 &i2c0 {
